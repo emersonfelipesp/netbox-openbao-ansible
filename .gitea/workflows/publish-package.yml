@@ -20,6 +20,9 @@ jobs:
     if: ${{ github.repository == 'emersonfelipesp/netbox-openbao-ansible' && github.ref == 'refs/heads/main' }}
     runs-on: mirror-host
     steps:
+      - name: Require Python 3.14 or newer for release tooling
+        run: python3 -c 'import sys; sys.exit(sys.version_info < (3, 14))'
+
       - name: Checkout canonical publisher policy
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:

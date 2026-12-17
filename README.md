@@ -1,5 +1,10 @@
 # netbox-openbao-ansible
 
+This collection requires Python 3.14 or newer on the Ansible controller.
+Use it with the OpenBao plugin on NetBox 4.7 or newer within the plugin’s
+supported range. The server plugin enforces the NetBox version. The
+controller does not need a local NetBox installation.
+
 Resolve [`netbox-openbao`](https://github.com/emersonfelipesp/netbox-openbao)
 credentials from NetBox at play time. The material stays in OpenBao; NetBox
 authorizes and audits every read.
@@ -85,7 +90,7 @@ For a pre-release verification from TestPyPI, install dependencies from PyPI
 and only this package from TestPyPI:
 
 ```bash
-python -m pip install 'ansible-core>=2.15'
+python -m pip install 'ansible-core>=2.20'
 python -m pip install --no-deps --index-url https://test.pypi.org/simple/ \
   netbox-openbao-ansible==0.1.0
 ```

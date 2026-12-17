@@ -683,3 +683,10 @@ class TestFiltersAreNotSilentlyDropped:
         results = client.find_credentials(device='core-sw-01', purpose='login')
 
         assert [c['id'] for c in results] == [11, 22]
+
+
+def test_galaxy_lookup_rejects_older_controller_before_reading_options(monkeypatch):
+    with monkeypatch.context() as patch:
+        patch.setattr(sys, "version_info", (3, 13, 99))
+        with pytest.raises(OpenBaoLookupError, match="Python 3.14"):
+            OpenBaoClient()

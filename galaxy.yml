@@ -21,6 +21,7 @@ repository: https://github.com/emersonfelipesp/netbox-openbao-ansible
 issues: https://github.com/emersonfelipesp/netbox-openbao-ansible/issues
 build_ignore:
   - AGENTS.md
+  - .nms-git-workflow.json
   - .ansible
   - .cache
   - .gitignore

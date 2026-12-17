@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "syntax": [
+    {"kind": "python-compileall", "paths": ["plugins", "scripts", "tests"]}
+  ],
+  "lint": [
+    {"kind": "ruff-check", "paths": ["."]}
+  ],
+  "test": [
+    {"kind": "pytest-suite", "paths": ["tests"], "profile": "plain"}
+  ]
+}

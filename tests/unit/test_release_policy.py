@@ -158,7 +158,7 @@ def test_gitea_package_credentials_are_isolated():
 
 def test_github_ci_covers_supported_interpreters():
     text = GITHUB_CI.read_text(encoding="utf-8")
-    assert 'python-version: ["3.11", "3.12", "3.13", "3.14"]' in text
+    assert 'python-version: ["3.14"]' in text
 
 
 def test_final_publication_requires_a_github_release():

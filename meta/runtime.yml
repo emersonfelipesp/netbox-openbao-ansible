@@ -1,4 +1,3 @@
 ---
-# ansible-core 2.15 is the oldest release with the plugin-options behaviour this
-# lookup relies on. Nothing here needs anything newer.
-requires_ansible: '>=2.15.0'
+# The controller must support the collection's Python 3.14 minimum.
+requires_ansible: '>=2.20.0'
