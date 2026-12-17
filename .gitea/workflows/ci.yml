@@ -44,8 +44,15 @@ jobs:
         run: |
           set -euo pipefail
           command -v uv
-          uv venv --python 3.12 .venv
-          uv pip install --python .venv/bin/python ansible-core build pytest ruff twine
+          manifest=.gitea/ci/untrusted-python-downloads.json
+          echo "1f6f161e587ce4fe0338f96feb75dff770e8a8daeecdb0f884e29e1841c4e700  $manifest" | sha256sum -c -
+          UV_PYTHON_INSTALL_DIR="$(mktemp -d "${RUNNER_TEMP:?}/python314.XXXXXX")"
+          export UV_PYTHON_INSTALL_DIR
+          UV_PYTHON_DOWNLOADS=manual uv python install --no-bin --python-downloads-json-url "$manifest" 3.14.7
+          python_bin="$(uv python find --managed-python --resolve-links --python-downloads-json-url "$manifest" 3.14.7)"
+          echo "4f43b25b39a5db0144b949fef5587aac333be2f4ae5f793a479ccb424cf7c22f  $python_bin" | sha256sum -c -
+          uv venv --python "$python_bin" .venv
+          uv pip install --python .venv/bin/python "ansible-core>=2.20" build pytest ruff twine
 
       - name: Ruff
         shell: bash
@@ -93,7 +100,7 @@ jobs:
           smoke="$(mktemp -d)/venv"
           .venv/bin/python -m venv "$smoke"
           "$smoke/bin/python" -m pip install --disable-pip-version-check \
-            'ansible-core>=2.15' python-dist/*.whl
+            'ansible-core>=2.20' python-dist/*.whl
           collections="$($smoke/bin/python -c 'import site; print(site.getsitepackages()[0])')"
           ANSIBLE_COLLECTIONS_PATH="$collections" \
             "$smoke/bin/ansible-doc" -t lookup \

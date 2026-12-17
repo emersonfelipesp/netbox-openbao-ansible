@@ -29,6 +29,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import sys
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -106,6 +107,9 @@ class OpenBaoClient:
 
     def __init__(self, url=None, token=None, validate_certs=True, ca_path=None,
                  timeout=DEFAULT_TIMEOUT, cache=None, warn=None):
+        # Galaxy installations do not pass through wheel metadata checks.
+        if sys.version_info < (3, 14):
+            raise OpenBaoLookupError("The OpenBao lookup requires Python 3.14 or newer on the controller.")
         self.url = self._resolve_url(url)
         self.token = self._resolve_token(token)
         self.validate_certs = validate_certs
